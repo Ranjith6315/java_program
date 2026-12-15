@@ -1,17 +1,29 @@
 import java.util.Scanner;
 public class largest {
-    public static void main (String[] args){
+    public static void main (String[]args){
         Scanner sc = new Scanner (System.in);
-        System.out.println("enter a number1:");
-        int number1 = sc.nextInt();
-        System.out.println("enter a number2:");
-        int number2=sc.nextInt();
-        if(number1>number2){
-            System.out.println("largest number");
+        System.out.println("Enter rows:");
+        int rows=sc.nextInt();
+        System.out.println("Enter column:");
+        int column=sc.nextInt();
+        int[][] arr = new int[rows][column];
+        System.out.println("Enter arrays element:");
+        for (int i=0;i<rows;i++){
+            for (int j=0;j<column;j++){
+                arr[i][j]=sc.nextInt();
 
+            }
         }
+        int max =arr[0][0];
+        for(int i =0;i<rows;i++){
+            for(int j=0;j<column;j++){
+                if(arr[i][j]>max){
+                    max=arr[i][j];
+                }
+            
+            }
+        }
+        System.out.println("First largest:"+max);
         sc.close();
-
     }
-    
-}
+}    
