@@ -1,16 +1,27 @@
 public class student {
-    public static void main(String[]args){
-        int s1=90;
-        int s2=90;
-        int s3=96;
-        int s4=93;
-        int s5=98;
-        int total=s1+s2+s3+s4+s5;
-        System.out.println(total);
-        double average=total/5.0;
-        System.out.println(average);
-
-    
+  String name;
+ static void displayplace(){
+    System.out.println("lis of  erode college ");
+ }
+ void displayname(){
+    System.out.println("enter name of college:"+ name);
+ }
+    public static void main (String[] args){
+        student.displayplace();
+        student m1 = new student();
+        m1.name = " kongu college ";
+        m1.displayname();
+        student m2 = new student();
+        m2.name = "bannari amman college";
+        m2.displayname();
+         student m3 = new student();
+        m3.name = "Nandha college";
+        m3.displayname();
+         student m4 = new student();
+        m4.name = "Vellalar college";
+        m4.displayname();
     }
+ 
+
     
 }
