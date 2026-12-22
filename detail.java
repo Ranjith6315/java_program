@@ -1,21 +1,18 @@
-  public class detail {
-   int mark;
-    String name;
-    String roll_number;  
-  void student(){
-    System.out.println("Student name:"+ name);
-    System.out.println("Student roll_number:"+ roll_number);
-    System.out.println("Student mark:"+ mark);
+ class fruit {
+    String name ="mango";
 
+}
+class juice extends fruit{
+    String name = "apple juice";
+    void display(){
+        System.out.println(name);
+        System.out.println(super.name);
+    }
 
- }
- public static void main(String[]args){
-    detail s1=new detail ();
-    s1.name="raja";
-    s1.roll_number="7107ad";
-    s1.mark=91;
-    s1.student();
-
-
- }
+}
+public class detail{
+    public static void main(String[]args){
+        juice c=new juice();
+        c.display();
+    }
 }
