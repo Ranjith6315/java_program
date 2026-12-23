@@ -1,27 +1,46 @@
-public class details {
-    private int salary =30000;
-    int age =20;
-    protected String  dept ="IT";
-    public String name ="XYZ";
-    public void displayDetails(){
-        System.out.println(name);
-        System.out.println(age);
-        System.out.println(salary);
-        System.out.println(dept);
+import java.util.Scanner;
 
-
+class employee {
+    String name;
+    int employeeId;
+    int salary;
+    employee(String name, int employeeId, int salary) {
+        this.name = name;
+        this.employeeId = employeeId;
+        this.salary = salary;
     }
-        public static void main(String[]args){
-            details s1 = new details();
-            s1.displayDetails();
-            s1.salary = 31000;
+}
 
-            System.out.println("Name:"+s1.name);
-            System.out.println("Age:"+s1.age);
-            System.out.println("salary:"+s1.salary);
-            System.out.println("Dept:"+s1.dept);
+class Manager extends employee {
+    int bonus;
+    Manager(String name, int employeeId, int salary, int bonus) {
+        super(name, employeeId, salary);
+        this.bonus = bonus;
+    }
+
+    int calculateTotalSalary() {
+        return salary + bonus;
+    }
+
+    void displayDetails() {
+        System.out.println("Employee Name: " + name);
+        System.out.println("Employee ID: " + employeeId);
+        System.out.println("Basic Salary: " + salary);
+        System.out.println("Bonus: " + bonus);
+        System.out.println("Total Salary: " + calculateTotalSalary());
+    }
 
 
-        }
- }
-    
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String name = sc.nextLine();
+        int employeeId = sc.nextInt();
+        int salary = sc.nextInt();
+        int bonus = sc.nextInt();
+
+        Manager m= new Manager(name, employeeId, salary, bonus);
+        m.displayDetails();
+
+        sc.close();
+    }
+}
