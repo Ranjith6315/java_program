@@ -1,27 +1,38 @@
-public class student {
-  String name;
- static void displayplace(){
-    System.out.println("list of  erode college ");
- }
- void displayname(){
-    System.out.println("enter name of college:"+ name);
- }
-    public static void main (String[] args){
-        student.displayplace();
-        student m1 = new student();
-        m1.name = " kongu college ";
-        m1.displayname();
-        student m2 = new student();
-        m2.name = "bannari amman college";
-        m2.displayname();
-         student m3 = new student();
-        m3.name = "Nandha college";
-        m3.displayname();
-         student m4 = new student();
-        m4.name = "Vellalar college";
-        m4.displayname();
+import java.util.*;
+class  InvalidMarksException extends Exception{
+    InvalidMarksException(String mes){
+        super(mes);
     }
- 
-
-    
 }
+public class student {
+    static void checkmark(int marks) throws InvalidMarksException{
+
+        if(marks>100 || marks<0){
+            throw new InvalidMarksException("invalid marks");
+        }
+        if (marks>35){
+
+            System.out.println("student pass : "+marks);
+         if (marks>95){
+            System.out.println("Student is the topper of class");
+        }
+    }
+        else{
+            System.out.println("student fail : "+marks);
+        }
+        
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("enter a marks:");
+        int m = sc.nextInt();
+        try{
+           checkmark(m); 
+        }
+        catch(InvalidMarksException e){
+            System.out.println(e.getMessage());
+        }
+        sc.close();
+    }
+}
+
