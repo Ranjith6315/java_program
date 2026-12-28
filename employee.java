@@ -1,27 +1,31 @@
+import java.util.Scanner;
 public class employee {
-    String department;
-    String name;
-    String roll_number;  
-    int salary;
+    public static void main(String[]args){
+        Scanner sc =new Scanner(System.in);
+        try{
+            System.out.println(" process is started");
+        try{
+             System.out.println("Enter a salary:");
+            double s=sc.nextDouble();
+            System.out.println("Enter a bonus:");
+            double b =sc.nextDouble();
+            double result =s+b;
+            System.out.println("the final salary amount :"+result);
 
-    employee(String n,int m,String i,String k){
-        department =n;
-        salary = m;
-        roll_number=i;
-        name = k;
+        }
+        catch(Exception e){
+            System.out.println("Error:invalid input integer ");
+        }
+        System.out.println("employee details checked");
+        int [] employee ={101,102,103};
+        System.out.println("employee:"+employee[5]);
     }
-
-  void display(){
-    System.out.println("employee name:"+ name);
-    System.out.println("employee roll_number:"+ roll_number);
-    System.out.println("employee department:"+ department);
-    System.out.println("employee salary:"+salary);
-
-
- }
- public static void main(String[]args){
-    employee s1=new employee ("account",25000,"25cu02","Raja");
-    s1.display();
+    catch(Exception e){
+        System.out.println("error:unable to process the employee");
+    }
+    System.out.println("application is completed");
     
-}
+     sc.close();
+    }
+    
 }
