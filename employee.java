@@ -1,31 +1,19 @@
-import java.util.Scanner;
+import java.util.*;
 public class employee {
     public static void main(String[]args){
-        Scanner sc =new Scanner(System.in);
-        try{
-            System.out.println(" process is started");
-        try{
-             System.out.println("Enter a salary:");
-            double s=sc.nextDouble();
-            System.out.println("Enter a bonus:");
-            double b =sc.nextDouble();
-            double result =s+b;
-            System.out.println("the final salary amount :"+result);
-
+        ArrayList<Integer>salary=new ArrayList<>();
+        Scanner sc=new Scanner(System.in);
+        System.out.println("Enter a salary:");
+        for(int i=0;i<5;i++){
+            int s =sc.nextInt();
+            salary.add(s);
         }
-        catch(Exception e){
-            System.out.println("Error:invalid input integer ");
-        }
-        System.out.println("employee details checked");
-        int [] employee ={101,102,103};
-        System.out.println("employee:"+employee[5]);
-    }
-    catch(Exception e){
-        System.out.println("error:unable to process the employee");
-    }
-    System.out.println("application is completed");
-    
-     sc.close();
+        System.out.println("employee salary are:"+salary);
+        System.out.println("employee salary count:"+salary.size());
+        System.out.println("employee salary:"+salary.contains(25000));
+        System.out.println("employee update salary:"+salary.set(1,100000));
+        System.out.println("employee salary are:"+salary);
+        sc.close();
     }
     
 }
