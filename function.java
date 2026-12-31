@@ -1,11 +1,8 @@
-public class function {
-    static void  display(){
-        System.out.println("hello students");
+import java.util.function.BiFunction;
+ public class function{
+    public static void main(String []args){
+        BiFunction <Integer,Integer,Integer>add=(a,b)->a+b;
+        int result =add.apply(10,20);
+        System.out.println("sum:"+result);
     }
-    public static void main(String[] args){
-        System.out.println("program started");
-        display();
-        System.out.println("program ended");
-    }
-    
-}
+ }
